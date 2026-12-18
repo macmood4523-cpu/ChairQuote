@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChairQuote</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ef;color:#291d29;font:15px Arial,sans-serif}main{max-width:560px;margin:auto;padding:20px 17px 40px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font:bold 23px Georgia;letter-spacing:-1px;margin-bottom:21px}header span{display:flex;align-items:center;gap:9px}svg{width:37px;height:37px}button,input,select{font:inherit;color:inherit;border:0;border-radius:13px;padding:13px;background:white;min-width:0}button,select{cursor:pointer}button{font-weight:bold}button:active{transform:scale(.97)}header button,.light{font-size:13px;background:#ebe4e6}section{border-radius:24px;padding:21px;background:white;margin:14px 0}.hero{background:linear-gradient(115deg,#231525,#472543);color:white;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;right:-58px;top:-89px;width:210px;height:235px;transform:rotate(39deg);border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 7px,#fbbc9540 8px 9px);pointer-events:none}.tag{font:bold 11px Arial;letter-spacing:1.9px;color:#ffcca7}#total{font:54px Georgia;letter-spacing:-2px;margin:6px 0 17px;position:relative}.stats{display:flex;border-top:1px solid #ffffff33;padding-top:15px;gap:7px}.stats div{flex:1;font-size:12px;color:#e5d5df}.stats b{font-size:18px;color:white;display:block;margin-top:6px;overflow-wrap:anywhere}h2{font: bold 22px Georgia;margin:0}select,input{width:100%;margin-top:7px;background:#f7f5f4;border:1px solid #e8e2df;font-size:16px;padding:12px 10px}label{display:block;color:#544854;font-size:13px;font-weight:bold;margin-top:16px}input,select{font-weight:normal;color:#281827}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.grid label{min-width:0}p,summary,small{font-size:13px;line-height:1.5;color:#706471}summary{cursor:pointer}nav button{flex:1}.primary{background:#52214b;color:white;padding:16px}.warm{background:#ffcfad;color:#421b38;padding:16px}dialog{border:none;border-radius:22px;width:min(92%,480px);padding:22px;color:inherit}dialog::backdrop{background:#20102488}textarea{width:100%;height:180px;font:16px/1.5 Arial;background:#faf6f4;border:none;border-radius:12px;padding:14px;margin:16px 0}article{padding:14px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}article button{padding:10px;background:#f5eef3;margin:10px 6px 0 0}#status{color:#882d45;margin:9px 0}details{margin:17px 4px}button:disabled{opacity:.5}
+
+#total{font-size:clamp(35px,12vw,52px);overflow-wrap:anywhere}
+#menu{margin:0 0 10px;width:100%;text-align:left;background:#f4e4da;color:#54243d}
+#menu span{float:right}
+#saveStyle{width:100%;margin-top:14px}
+#status{font-size:14px}
+#records button{min-height:44px}
+#records{max-height:52vh;overflow:auto}
+#status:empty{display:none}
+#status:not(:empty){padding:9px;background:#fff3ea;border-radius:10px}
+@media(max-width:385px){section{padding:16px}.stats b{font-size:16px}nav button{padding:14px 6px!important;font-size:14px}}
+</style></head><body><main>
+<header><span><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#43203f"/><path d="M27 11C10 2 4 33 23 30Q29 29 30 23M21 21l10 11" fill="none" stroke="#ffd1ab" stroke-width="3"/></svg>ChairQuote</span><button id="saved">Saved (0)</button></header>
+<button id="menu">My service menu <span>Browse →</span></button><section class="hero"><div class="tag">CLIENT QUOTE · USD</div><div id="total" aria-live="polite"></div><div class="stats"><div>Deposit<b id="down"></b></div><div>Due at visit<b id="due"></b></div><div>After costs / hr<b id="net"></b></div></div></section>
+<section><div class="row"><h2>Service details</h2><button class="light" id="reset">Reset</button></div>
+<label>Style<select id="style"><option>Knotless braids</option><option>Box braids</option><option>Feed-in braids</option><option>Loc retwist</option><option>Silk press</option><option>Custom service</option></select></label>
+<input id="custom" hidden placeholder="Service name" aria-label="Custom service name" maxlength="60">
+<div class="grid" id="fields"></div>
+<button class="light" id="saveStyle">＋ Save to my service menu</button>
+<label>Business name for client messages<input id="brand" maxlength="60" placeholder="Optional"></label>
+<p>Starting prices are examples. Switching styles resets time, supplies and extras. Your menu keeps your custom rates.</p><div id="status" role="status"></div>
+<nav><button class="warm" id="save">Save quote</button><button class="primary" id="share">Preview ↗</button></nav>
+</section>
+<details><summary>How the quote works</summary><p>Price = hours × hourly rate + supplies + extra charges. The deposit counts toward the price. Hourly earnings subtract supplies and other costs before dividing by hours. Other costs, like chair rent per visit, reduce earnings without raising the price. Estimates exclude tax and fees unless you include them. Enter half an hour as 0.5.</p></details>
+<details><summary>ChairQuote Privacy Policy</summary><p>Updated December 17, 2026 · ChairQuote for Android</p>
+<p>ChairQuote calculates service prices and prepares client messages on your device. The app does not send your quotes or device information to the developer. You can use it without an account.</p>
+<h2>Information on your device</h2>
+<p>The app uses the service name, hours, rates, supplies, charges, costs and deposit percentage you enter to calculate a quote. If you enter a business name, the app stores it locally and includes it in client messages.</p>
+<p>When you save a service, ChairQuote stores its name, pricing details and total. When you save a quote, it also stores the date and generated message, which may include your business name. Edits made in the message preview are separate from saved quotes.</p>
+<h2>Copying and sharing</h2>
+<p>Copy places the message on your device’s clipboard. Share passes it to the Android sharing system and the app you select. Review the message before sharing it. The receiving app handles the message under its own privacy policy. ChairQuote does not send messages automatically or sell your information.</p>
+<h2>Storage and security</h2>
+<p>ChairQuote uses private app storage protected by Android’s app isolation. The app has no internet permission and does not use advertising or analytics services. It does not access your contacts or location, collect payment details or process deposits. A person with access to your unlocked device may be able to see saved quotes. Use a screen lock to protect them.</p>
+<h2>Retention and deletion</h2>
+<p>Saved information remains on your device until deleted or app storage is cleared. Under Saved or My service menu, tap Delete, then Confirm delete. To clear your business name, erase the field and tap outside it. Delete older quotes separately to remove copies of the name in saved messages.</p>
+<p>To erase all local records, clear ChairQuote’s storage in Android settings or uninstall the app. This does not delete clipboard contents or copies you shared with others. The developer cannot retrieve your local records.</p>
+<h2>Privacy questions</h2>
+<p>To contact the developer, open ChairQuote’s Google Play listing, expand App support and use the email address shown there. Include only the information needed to answer your question. Please leave out client details.</p>
+</details>
+</main><dialog id="modal"><div class="row"><h2 id="heading"></h2><button class="light" onclick="this.closest('dialog').close()">Close</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),keys=['hours','rate','hair','extra','cost','pct'],defaults=[[5,35],[6,42],[2,15],[1.5,8],[1.5,6],[1,0]],money=c=>(c<0?'−$':'$')+(Math.abs(c)/100).toFixed(2),cents=x=>Math.round(x*100);
+keys.forEach((k,i)=>$('fields').insertAdjacentHTML('beforeend','<label>'+['Hours','Hourly rate ($)','Hair & supplies ($)','Extra charges ($)','Other costs ($)','Deposit (%)'][i]+'<input type="number" inputmode="decimal" step="0.01" min="'+(i?0:0.01)+'" max="'+(i===0?48:i===5?100:9999)+'" required id="'+k+'"></label>'));
+let list=[],menu=[],q;
+try{menu=JSON.parse(localStorage.getItem('services2')||'[]');$('brand').value=localStorage.getItem('brand2')||''}catch{}
+$('brand').onchange=()=>{try{localStorage.setItem('brand2',$('brand').value.trim())}catch{$('status').textContent='Business name could not be saved.'}};
+try{list=JSON.parse(localStorage.getItem('quotes1')||'[]')}catch{}
+function count(){$('saved').textContent='Saved ('+list.length+')'}
+function calc(){
+const name=$('style').selectedIndex===5?$('custom').value.trim():$('style').value;
+const vals=keys.map(k=>+$(k).value),[h,r,s,e,o,p]=vals;
+const t=Math.round(cents(h)*cents(r)/100)+cents(s)+cents(e),d=Math.round(t*cents(p)/10000),n=Math.round((t-cents(s)-cents(o))/h);
+const valid=keys.every(k=>$(k).validity.valid)&&name&&t>0;
+$('status').textContent=!name?'Enter a service name.':!valid?'Check amounts. Use 0.01–48 hours, 0–100% deposit and amounts up to $9,999 with two decimal places.':n<0?'Costs exceed the quote.':'';
+['total','down','due','net'].forEach((k,i)=>$(k).textContent=valid?money([t,d,t-d,n][i]):'—');
+$('saveStyle').disabled=$('save').disabled=$('share').disabled=!valid;
+q={name,vals,index:$('style').selectedIndex,t,msg:($('brand').value.trim()?$('brand').value.trim()+'\n\n':'')+'Hi! Your quote for '+name+' is '+money(t)+' for about '+h+' hour'+(h===1?'':'s')+'.\n\n'+(d?'Deposit to book: '+money(d)+'\n':'')+'Due at your visit: '+money(t-d)+'\n\nWould you like to book?'};
+}
+function load(i,v,name=''){$('style').selectedIndex=i;$('custom').hidden=i!==5;$('custom').value=i===5?name:'';keys.forEach((k,j)=>$(k).value=v[j]);calc()}
+$('style').onchange=()=>{let i=$('style').selectedIndex,[h,s]=defaults[i];load(i,[h,$('rate').value,s,0,$('cost').value,$('pct').value])};
+$('reset').onclick=()=>load(0,[5,40,35,0,15,20]);
+document.querySelectorAll('input').forEach(el=>el.oninput=calc);
+function persist(next){try{localStorage.setItem('quotes1',JSON.stringify(next));list=next;count();return true}catch{alert('Storage unavailable. Copy your quote instead.');return false}}
+$('save').onclick=()=>{if(persist([{...q,date:new Date().toLocaleDateString()},...list]))$('status').textContent='Quote saved on this device.'};
+function show(title){$('heading').textContent=title;$('body').replaceChildren();if(!$('modal').open)$('modal').showModal()}
+
+function setMenu(next){
+ try{
+   localStorage.setItem('services2',JSON.stringify(next));
+   menu=next;
+   return true
+ }catch{alert('Storage unavailable. Please try a different browser.');return false}
+}
+$('saveStyle').onclick=()=>{
+ show('Save service');
+ $('body').innerHTML='<label>Menu name<input maxlength="60" placeholder="e.g. Waist-length knotless"></label><p>This name appears in the client message when you use this service.</p><button class="primary">Save service</button>';
+ const input=$('body').querySelector('input'),btn=$('body').querySelector('button');
+ input.value=q.name;
+ function check(){
+   const key=input.value.trim().toLowerCase();
+   btn.disabled=!key;
+   btn.textContent=menu.some(m=>m.name.toLowerCase()===key)?'Update existing service':'Save service';
+ }
+ input.oninput=check;check();
+ btn.onclick=()=>{
+   let name=input.value.trim();
+   if(!name)return;
+   if(setMenu([{name,vals:q.vals,t:q.t,index:5},...menu.filter(m=>m.name.toLowerCase()!==name.toLowerCase())])){
+     $('modal').close();load(5,q.vals,name);$('status').textContent='Service saved. Find it in My service menu.';
+   }
+ }
+};
+function browse(services){
+ show(services?'My service menu':'Saved quotes');
+ $('body').innerHTML='<input type="search" placeholder="Search by service" aria-label="Search by service"><div id="records"></div>';
+ const search=$('body').firstChild;
+ function render(){
+  const target=$('records'),items=services?menu:list;
+  target.replaceChildren();
+  items.forEach((item,i)=>{
+   if(!item.name.toLowerCase().includes(search.value.trim().toLowerCase()))return;
+   const a=document.createElement('article');
+   a.innerHTML='<strong></strong><br><small></small><br><button>Use</button><button>Delete</button>';
+   a.firstChild.textContent=item.name+' · '+money(item.t);
+   a.querySelector('small').textContent=(services?'':item.date+' · ')+item.vals[0]+' hr · '+item.vals[5]+'% deposit';
+   a.querySelector('button').onclick=()=>{load(item.index,item.vals,item.name);$('modal').close();window.scrollTo(0,0)};
+   a.lastChild.onclick=()=>{
+     if(a.lastChild.textContent==='Delete'){a.lastChild.textContent='Confirm delete';return}
+     const next=items.filter((_,j)=>i!==j);
+     if(services?setMenu(next):persist(next))render();
+   };
+   target.append(a)
+  });
+  if(!target.children.length)target.innerHTML='<p>'+(items.length?'No matches. Try a different name.':services?'Set your prices, then tap Save to my service menu.':'Tap Save quote to keep an estimate here.')+'</p>';
+ }
+ search.oninput=render;render();
+}
+$('saved').onclick=()=>browse(false);
+$('menu').onclick=()=>browse(true);
+$('share').onclick=()=>{
+ calc();if($('share').disabled)return;
+ show('Client message');
+ $('body').innerHTML='<textarea maxlength="1600" aria-label="Message"></textarea><nav><button class="warm">Copy</button><button class="primary">Share ↗</button></nav><p role="status">Review the message before sharing. No payment is collected.</p>';
+ const a=$('body').firstChild,feedback=$('body').lastChild,[copy,share]=$('body').querySelectorAll('button');
+ a.value=q.msg;
+ copy.onclick=async()=>{
+  a.focus();a.select();let ok=false;
+  try{await navigator.clipboard.writeText(a.value);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}
+  feedback.textContent=ok?'Copied. Paste into your messaging app.':'Long press the selected message and choose Copy.'
+ };
+ share.hidden=!(window.ChairAndroid||navigator.share);
+ share.onclick=async()=>{
+  if(!a.value.trim()){feedback.textContent='Enter a message first.';return}
+  try{
+   if(window.ChairAndroid)window.ChairAndroid.share(a.value);
+   else await navigator.share({text:a.value});
+  }catch(e){if(e.name!=='AbortError')feedback.textContent='Use Copy to share instead.'}
+ };
+};
+count();$('reset').click()
+</script></body></html>
