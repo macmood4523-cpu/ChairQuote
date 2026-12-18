@@ -1,0 +1,51 @@
+# Android and Gradle
+.gradle/
+.idea/
+*.iml
+local.properties
+build/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Signing material and local configuration
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.der
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+*[Pp]assword*.txt
+*credentials*.json
+google-services.json
+
+# Local SDK and release files
+/android-16/
+/android-36/
+/bundle.jar
+/obj/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.zip
+
+# Private testing lists and backups
+*[Tt]esters*.csv
+*Google-Group*.txt
+*[Pp]rivate-[Bb]ackup*
+
+# Test output and desktop files
+/phone.png
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
